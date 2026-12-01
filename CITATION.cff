@@ -1,0 +1,17 @@
+﻿cff-version: 1.2.0
+message: "If you use this software in your research, please cite it."
+title: "TruTie Pro: Evidence-verified AI explanations for financial reconciliation"
+type: software
+authors:
+  - family-names: Chaudhari
+    given-names: Akash Vijayrao
+version: 0.1.0-preview
+repository-code: "https://github.com/akashvjc3/TruTiePro-Public"
+license: Apache-2.0
+keywords:
+  - financial reconciliation
+  - artificial intelligence
+  - evidence verification
+  - financial data engineering
+  - financial data quality
+  - FinExplainBench

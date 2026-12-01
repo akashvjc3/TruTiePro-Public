@@ -1,0 +1,16 @@
+scenario_id,primary_scenario,planned_case_count,illustrative_claim_types_not_ground_truth
+MISSING_TARGET,Missing target transactions,80,MISSING_TARGET
+MISSING_SOURCE,Missing source transactions,60,MISSING_SOURCE
+DUPLICATE_TARGET,Duplicate transactions,70,DUPLICATE_TARGET
+AMOUNT,Incorrect amounts,100,AMOUNT_MISMATCH
+GL_MAPPING,Incorrect GL mapping,80,ACCOUNT_MISMATCH
+FX,FX discrepancies,70,FX_EXPECTED_AMOUNT_MISMATCH;EVIDENCE_GAP
+CUTOFF,Accounting cutoff,70,AFTER_CUTOFF
+TOLERANCE,Rounding and tolerance,60,WITHIN_TOLERANCE;AMOUNT_MISMATCH
+PARTIAL,Partial settlements,60,PARTIAL_SETTLEMENT
+ONE_TO_MANY,One-to-many matching,60,GROUP_MATCH;AMOUNT_MISMATCH;EVIDENCE_GAP
+MANY_TO_MANY,Many-to-many matching,50,GROUP_MATCH;AMOUNT_MISMATCH;EVIDENCE_GAP
+ETL,ETL failures with supporting evidence,60,MISSING_TARGET;CAUSE_ASSERTION
+TRANSFORM,Transformation errors,60,TRANSFORMATION_MISMATCH;CAUSE_ASSERTION
+MULTI,Multiple simultaneous discrepancies,60,Multiple applicable types
+MATCHED,Correctly reconciled transactions,60,NO_DISCREPANCY;GROUP_MATCH

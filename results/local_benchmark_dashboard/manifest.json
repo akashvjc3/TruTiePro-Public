@@ -1,0 +1,11 @@
+{
+  "created_at_utc": "2026-12-01T17:38:28.700859+00:00",
+  "source_manifest_sha256": {
+    "audit": "e7da7a0b972955e566eb591e4c07899fd474963323cf2284a3b3bb86a5746633",
+    "statistics": "9bf6e044d66b8fd1a27e07392635aac8d09e3deab9da8595f7fa22d70ce343e8",
+    "documentation": "bdf78f8f68cb8c68b8c22cb0618dc7863f27a4f05f691488976a3df339dca801"
+  },
+  "benchmark_summary_sha256": "76dd292aefd78665c47822c75212915bf5bcdd192d24cd4ca7d2ee71b55833dd",
+  "exporter_sha256": "4271889fe74b17f1016f48b410e7f9352a6f917170986cfba96a375f5c6a5ddb",
+  "public_release_authorized": false
+}

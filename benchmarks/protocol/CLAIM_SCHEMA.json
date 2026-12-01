@@ -1,0 +1,1032 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:trutiepro:finexplainbench:claims:draft-0.1",
+  "title": "FinExplainBench draft typed claims",
+  "description": "Draft shared model response contract. Schema validity is not evidence validity. No arbitrary prose is released as verified.",
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100,
+                "minItems": 1
+              },
+              "target_ids": {
+                "type": "array",
+                "maxItems": 0
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "claim_type": {
+                "const": "MISSING_TARGET"
+              },
+              "reference": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "claim_id",
+              "source_ids",
+              "target_ids",
+              "claim_type",
+              "reference"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "source_ids": {
+                "type": "array",
+                "maxItems": 0
+              },
+              "target_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100,
+                "minItems": 1
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "claim_type": {
+                "const": "MISSING_SOURCE"
+              },
+              "reference": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "claim_id",
+              "source_ids",
+              "target_ids",
+              "claim_type",
+              "reference"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "target_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100,
+                "minItems": 2
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "claim_type": {
+                "const": "DUPLICATE_TARGET"
+              },
+              "reference": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "observed_count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "expected_count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "claim_id",
+              "source_ids",
+              "target_ids",
+              "claim_type",
+              "reference",
+              "observed_count",
+              "expected_count"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "target_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "claim_type": {
+                "const": "AMOUNT_MISMATCH"
+              },
+              "currency": {
+                "type": "string",
+                "enum": [
+                  "USD",
+                  "EUR"
+                ]
+              },
+              "source_amount_minor": {
+                "type": "integer"
+              },
+              "target_amount_minor": {
+                "type": "integer"
+              },
+              "expected_target_minor": {
+                "type": "integer"
+              },
+              "delta_minor": {
+                "type": "integer"
+              },
+              "tolerance_minor": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "claim_id",
+              "source_ids",
+              "target_ids",
+              "claim_type",
+              "currency",
+              "source_amount_minor",
+              "target_amount_minor",
+              "expected_target_minor",
+              "delta_minor",
+              "tolerance_minor"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "target_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "claim_type": {
+                "const": "ACCOUNT_MISMATCH"
+              },
+              "expected_account": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "target_account": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "claim_id",
+              "source_ids",
+              "target_ids",
+              "claim_type",
+              "expected_account",
+              "target_account"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "target_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "claim_type": {
+                "const": "FX_EXPECTED_AMOUNT_MISMATCH"
+              },
+              "currency": {
+                "type": "string",
+                "enum": [
+                  "USD",
+                  "EUR"
+                ]
+              },
+              "source_amount_minor": {
+                "type": "integer"
+              },
+              "target_amount_minor": {
+                "type": "integer"
+              },
+              "expected_target_minor": {
+                "type": "integer"
+              },
+              "delta_minor": {
+                "type": "integer"
+              },
+              "tolerance_minor": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rate_numerator": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "rate_denominator": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "source_currency": {
+                "type": "string",
+                "enum": [
+                  "USD",
+                  "EUR"
+                ]
+              },
+              "target_currency": {
+                "type": "string",
+                "enum": [
+                  "USD",
+                  "EUR"
+                ]
+              }
+            },
+            "required": [
+              "claim_id",
+              "source_ids",
+              "target_ids",
+              "claim_type",
+              "currency",
+              "source_amount_minor",
+              "target_amount_minor",
+              "expected_target_minor",
+              "delta_minor",
+              "tolerance_minor",
+              "rate_numerator",
+              "rate_denominator",
+              "source_currency",
+              "target_currency"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "target_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "claim_type": {
+                "const": "AFTER_CUTOFF"
+              },
+              "source_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "cutoff_date": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "required": [
+              "claim_id",
+              "source_ids",
+              "target_ids",
+              "claim_type",
+              "source_date",
+              "cutoff_date"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "target_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "claim_type": {
+                "const": "WITHIN_TOLERANCE"
+              },
+              "currency": {
+                "type": "string",
+                "enum": [
+                  "USD",
+                  "EUR"
+                ]
+              },
+              "source_amount_minor": {
+                "type": "integer"
+              },
+              "target_amount_minor": {
+                "type": "integer"
+              },
+              "expected_target_minor": {
+                "type": "integer"
+              },
+              "delta_minor": {
+                "type": "integer"
+              },
+              "tolerance_minor": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "claim_id",
+              "source_ids",
+              "target_ids",
+              "claim_type",
+              "currency",
+              "source_amount_minor",
+              "target_amount_minor",
+              "expected_target_minor",
+              "delta_minor",
+              "tolerance_minor"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "target_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "claim_type": {
+                "const": "PARTIAL_SETTLEMENT"
+              },
+              "currency": {
+                "type": "string",
+                "enum": [
+                  "USD",
+                  "EUR"
+                ]
+              },
+              "expected_target_minor": {
+                "type": "integer"
+              },
+              "target_amount_minor": {
+                "type": "integer"
+              },
+              "outstanding_minor": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "claim_id",
+              "source_ids",
+              "target_ids",
+              "claim_type",
+              "currency",
+              "expected_target_minor",
+              "target_amount_minor",
+              "outstanding_minor"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100,
+                "minItems": 1
+              },
+              "target_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100,
+                "minItems": 1
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "claim_type": {
+                "const": "GROUP_MATCH"
+              },
+              "match_group_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "currency": {
+                "type": "string",
+                "enum": [
+                  "USD",
+                  "EUR"
+                ]
+              },
+              "source_amount_minor": {
+                "type": "integer"
+              },
+              "target_amount_minor": {
+                "type": "integer"
+              },
+              "expected_target_minor": {
+                "type": "integer"
+              },
+              "delta_minor": {
+                "type": "integer"
+              },
+              "tolerance_minor": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "claim_id",
+              "source_ids",
+              "target_ids",
+              "claim_type",
+              "match_group_id",
+              "currency",
+              "source_amount_minor",
+              "target_amount_minor",
+              "expected_target_minor",
+              "delta_minor",
+              "tolerance_minor"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "target_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "claim_type": {
+                "const": "CAUSE_ASSERTION"
+              },
+              "cause_code": {
+                "enum": [
+                  "ETL_FAILURE",
+                  "TRANSFORMATION_ERROR",
+                  "MANUAL_ENTRY_ERROR",
+                  "SYSTEM_OUTAGE",
+                  "ACCOUNT_MAPPING_REJECTION",
+                  "OTHER"
+                ]
+              },
+              "event_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "rule_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "claim_id",
+              "source_ids",
+              "target_ids",
+              "claim_type",
+              "cause_code",
+              "event_id",
+              "rule_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "target_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "claim_type": {
+                "const": "TRANSFORMATION_MISMATCH"
+              },
+              "rule_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "currency": {
+                "type": "string",
+                "enum": [
+                  "USD",
+                  "EUR"
+                ]
+              },
+              "source_amount_minor": {
+                "type": "integer"
+              },
+              "target_amount_minor": {
+                "type": "integer"
+              },
+              "expected_target_minor": {
+                "type": "integer"
+              },
+              "delta_minor": {
+                "type": "integer"
+              },
+              "tolerance_minor": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "claim_id",
+              "source_ids",
+              "target_ids",
+              "claim_type",
+              "rule_id",
+              "currency",
+              "source_amount_minor",
+              "target_amount_minor",
+              "expected_target_minor",
+              "delta_minor",
+              "tolerance_minor"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "target_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "claim_type": {
+                "const": "EVIDENCE_GAP"
+              },
+              "gap_type": {
+                "enum": [
+                  "FX_RATE_MISSING",
+                  "ACCOUNT_MAPPING_MISSING",
+                  "ETL_LINK_MISSING",
+                  "TRANSFORMATION_RULE_MISSING",
+                  "MATCH_AMBIGUOUS",
+                  "SNAPSHOT_INCOMPLETE",
+                  "OTHER"
+                ]
+              },
+              "missing_evidence_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "claim_id",
+              "source_ids",
+              "target_ids",
+              "claim_type",
+              "gap_type",
+              "missing_evidence_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100,
+                "minItems": 1
+              },
+              "target_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100,
+                "minItems": 1
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "uniqueItems": true,
+                "maxItems": 100
+              },
+              "claim_type": {
+                "const": "NO_DISCREPANCY"
+              },
+              "match_group_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "claim_id",
+              "source_ids",
+              "target_ids",
+              "claim_type",
+              "match_group_id"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "case_id",
+    "claims"
+  ],
+  "additionalProperties": false
+}

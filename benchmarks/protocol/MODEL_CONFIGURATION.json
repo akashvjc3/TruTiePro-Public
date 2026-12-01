@@ -1,0 +1,56 @@
+{
+  "status": "DRAFT_NOT_FROZEN",
+  "scheduled_cases": 1000,
+  "conditions": [
+    {
+      "id": "A",
+      "prompt_file": null
+    },
+    {
+      "id": "B",
+      "prompt_file": null
+    }
+  ],
+  "models": [
+    {
+      "family": "OpenAI",
+      "model_id": null,
+      "version_or_artifact_hash": null,
+      "adapter_status": "prototype adapter; formal adapter pending",
+      "decoding_parameters": null
+    },
+    {
+      "family": "Anthropic",
+      "model_id": null,
+      "version_or_artifact_hash": null,
+      "adapter_status": "prototype adapter; formal adapter pending",
+      "decoding_parameters": null
+    },
+    {
+      "family": "Google Gemini",
+      "model_id": null,
+      "version_or_artifact_hash": null,
+      "adapter_status": "pending",
+      "decoding_parameters": null
+    },
+    {
+      "family": "Local open-weight",
+      "model_id": null,
+      "version_or_artifact_hash": null,
+      "adapter_status": "pending",
+      "decoding_parameters": null
+    }
+  ],
+  "shared_evidence": true,
+  "independent_sessions": true,
+  "schema": "CLAIM_SCHEMA.json",
+  "transport_retry_policy": {
+    "max_retries": null,
+    "timeout_seconds": null,
+    "selection_rule": "First completed response; do not retry substantive wrong or malformed outputs."
+  },
+  "api_budget_usd": null,
+  "freeze_commit": null,
+  "formal_run_authorized": false,
+  "notes": "Null values are unresolved. Use exact supported model IDs, measured pilot token use, and documented provider-specific settings before freezing. No API keys belong here."
+}
