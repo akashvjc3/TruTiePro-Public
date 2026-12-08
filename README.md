@@ -1,5 +1,10 @@
 ﻿# TruTie Pro
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24733420.svg)](https://doi.org/10.5281/zenodo.24733420)
 
+**Benchmark and replay package:** [FinExplainBench on Zenodo](https://doi.org/10.5281/zenodo.24733420) · Software v0.1.0-preview · Benchmark v1.0.0-preliminary
+
+> **Note:** January 2026 is the *synthetic accounting period* of the benchmark cases. The formal experiment ran on December 1, 2026 (UTC).
+> 
 **Evidence-verified AI explanations for financial reconciliation**
 
 Every Explanation Backed by Evidence.
